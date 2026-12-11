@@ -1,0 +1,14 @@
+name: dponcall_shared
+description: >-
+  Домен «Диспансер на связи»: модели, пороги врача и движок зон.
+  Чистый Dart без зависимостей — используется и Flutter-клиентом, и shelf-сервером,
+  чтобы правила красных зон были буквально одни и те же.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- tokens */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink-50: #eef1ff;
+  --color-ink-200: #b9c2e0;
+  --color-ink-400: #7b87ad;
+  --color-ink-500: #5c6890;
+  --color-ink-700: #26304f;
+  --color-ink-800: #161d33;
+  --color-ink-900: #0d1226;
+  --color-ink-950: #070b18;
+
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-accent-400: #e879f9;
+  --color-accent-500: #d946ef;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-right: slide-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-blink: blink 1.3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* ------------------------------------------------------------------ base */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink-950);
+  color: var(--color-ink-50);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ambient light blobs */
+#root::before,
+#root::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+#root::before {
+  top: -18vh;
+  left: -10vw;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.45), transparent 65%);
+}
+#root::after {
+  bottom: -22vh;
+  right: -12vw;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle at 50% 50%, rgba(217, 70, 239, 0.3), transparent 65%);
+}
+
+::selection {
+  background: rgba(129, 140, 248, 0.35);
+}
+
+/* ------------------------------------------------------------- utilities */
+@utility glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+
+@utility glass-soft {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, #a5b4fc, #e879f9 60%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility ring-focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.55);
+  border-color: transparent;
+}
+
+/* scrollbar */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------------------------- emoji-picker-element */
+emoji-picker {
+  --background: #0d1226;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --box-border-radius: 18px;
+  --indicator-color: #818cf8;
+  --outline-color: #818cf8;
+  --skintone-button-background: rgba(255, 255, 255, 0.06);
+  --tab-selected-color: #818cf8;
+  --search-border-radius: 12px;
+  --category-font-color: #7b87ad;
+  --custom-emoji-search-placeholder: "Поиск эмодзи";
+  --num-columns: 9;
+  height: 22rem;
+  width: min(21rem, 88vw);
+  font-family: var(--font-sans);
+}
+
+/* ------------------------------------------------------------- inputs */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-ink-500);
+}
+
+/* remove number spinners in admin filters */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}

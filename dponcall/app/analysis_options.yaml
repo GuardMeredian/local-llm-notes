@@ -1,0 +1,16 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # В этом SDK flutter/material помечен как deprecated в пользу package:material_ui,
+    # но go_router и fl_chart по-прежнему работают на material — мигрируем вместе с ними.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - web/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    unawaited_futures: true
+    always_declare_return_types: true

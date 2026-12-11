@@ -1,0 +1,89 @@
+{
+  "http_server": {
+    "address": "127.0.0.1",
+    "port": 3000
+  },
+  "log": {
+    "level": "info"
+  },
+  "client": {
+    "token": {
+      "hmac_secret_key": "dev-secret-key-change-me-in-production-9f3a1c"
+    },
+    "subscription_token": {
+      "enabled": true,
+      "hmac_secret_key": "dev-secret-key-change-me-in-production-9f3a1c"
+    },
+    "allowed_origins": [
+      "*"
+    ],
+    "ping_interval": "20s",
+    "pong_timeout": "7s",
+    "allow_anonymous_connect_without_token": false,
+    "disallow_anonymous_connection_tokens": true,
+    "subscribe_to_user_personal_channel": {
+      "enabled": true
+    }
+  },
+  "channel": {
+    "namespaces": [
+      {
+        "name": "chat",
+        "presence": true,
+        "join_leave": true,
+        "history_size": 300,
+        "history_ttl": "30m",
+        "force_recovery": false,
+        "allow_positioning": true,
+        "allow_subscribe_for_client": false,
+        "allow_publish_for_subscriber": false,
+        "allow_publish_for_client": false,
+        "allow_presence_for_subscriber": true,
+        "allow_history_for_subscriber": true,
+        "force_push_join_leave": true
+      },
+      {
+        "name": "pm",
+        "presence": true,
+        "join_leave": true,
+        "history_size": 300,
+        "history_ttl": "30m",
+        "force_recovery": false,
+        "allow_positioning": true,
+        "allow_subscribe_for_client": false,
+        "allow_publish_for_subscriber": false,
+        "allow_publish_for_client": false,
+        "allow_presence_for_subscriber": true,
+        "allow_history_for_subscriber": true,
+        "force_push_join_leave": true
+      },
+      {
+        "name": "stat",
+        "presence": true,
+        "join_leave": true,
+        "history_size": 0,
+        "history_ttl": "0s",
+        "allow_subscribe_for_client": false,
+        "allow_publish_for_subscriber": false,
+        "allow_presence_for_subscriber": true,
+        "force_push_join_leave": true
+      }
+    ]
+  },
+  "http_api": {
+    "key": "dev-centrifugo-api-key"
+  },
+  "websocket": {
+    "handler_prefix": "/connection/websocket"
+  },
+  "health": {
+    "enabled": true,
+    "handler_prefix": "/health"
+  },
+  "prometheus": {
+    "enabled": false
+  },
+  "usage_stats": {
+    "disabled": true
+  }
+}

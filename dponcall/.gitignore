@@ -1,0 +1,13 @@
+# Инструменты и кэши (Flutter SDK ~1.5 ГБ) — не для репозитория
+.tooling/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Данные и артефакты
+server/data/
+app/build/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log

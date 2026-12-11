@@ -1,0 +1,44 @@
+# Этот .gitignore —страховка на уровне корня.
+# У каждого проекта свой: dponcall/.gitignore и Example_chat/.gitignore.
+
+# Инструменты, SDK и кэши (сотни мегабайт)
+.tooling/
+.dart_tool/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.npm-cache/
+.pub-cache/
+
+# Сборки
+app/build/
+frontend/dist/
+frontend/.vite/
+
+# Базы данных и локальные секреты
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+.env
+backend/.env
+
+# Артефакты запуска и логи
+.run/
+logs/
+*.log
+
+# Скачанные бинарники
+bin/*.tgz
+bin/centrifugo
+
+# Редакторы / ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
