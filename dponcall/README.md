@@ -43,7 +43,7 @@ MVP: дневник, пороги, панель куратора, отчёт. О
 каталог на запись не нужен.
 
 ```bash
-cd /home/gavrilkov/Рабочий\ стол/projects/dponcall
+cd dponcall                      # каталог проекта
 source .tooling/env.sh
 ```
 
@@ -369,7 +369,7 @@ query-параметром `access_token` (EventSource и ссылка на PDF 
 держим в `.tooling/` (в `.gitignore`).
 
 ```bash
-source /home/gavrilkov/Рабочий\ стол/projects/dponcall/.tooling/env.sh
+source .tooling/env.sh           # из корня проекта
 ```
 
 Что она делает:

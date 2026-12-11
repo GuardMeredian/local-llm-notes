@@ -7,7 +7,7 @@
 ## Подготовка (до показа)
 
 ```bash
-cd /home/gavrilkov/Рабочий\ стол/projects/dponcall
+cd dponcall                      # каталог проекта
 source .tooling/env.sh
 PORT=8123 tool/server.sh status        # «Работает (pid …)» + JSON /api/health
 ```
